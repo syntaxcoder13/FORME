@@ -1,0 +1,271 @@
+.story {
+  position: relative;
+  isolation: isolate;
+  --tool-width: clamp(68vw, 52vw + 32svh, 73vw);
+  --tool-angle: -18deg;
+  --gutter: 3vw;
+}
+
+.precision, .transformation {
+  position: relative;
+  height: 100svh;
+  overflow: clip;
+}
+
+.precision {
+  z-index: 1;
+  font-size: clamp(12px, 1vw, 20px);
+  letter-spacing: .045em;
+}
+
+.story .hero {
+  z-index: 2;
+}
+
+/* Normal document flow is the no-script and reduced-motion composition. */
+.story[data-pinned] {
+  height: 100svh;
+  overflow: clip;
+  background: var(--ivory);
+}
+
+.story[data-pinned] > section {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  min-height: 0;
+}
+
+.chrome-sweep {
+  display: none;
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  top: -40%;
+  height: 180%;
+  pointer-events: none;
+  /* A macro view of the polished edge hides the instant the two
+     differently shaped handles trade places. */
+  background: linear-gradient(90deg,
+    transparent, #fff6 4%, #fff 10%, #d3d1d0 17%, #969393 27%,
+    #e6e3e1 41%, #fff 51%, #f8f7f6 56%, #c8c6c5 71%,
+    #918d8a 81%, #e9e8e7 88%, white 90%, transparent);
+}
+
+.paper, .strands {
+  position: absolute;
+  inset: 0;
+}
+
+.paper {
+  inset-inline: -15%;
+  background: var(--ivory);
+}
+
+.paper-lower, .incision, .cut-cue {
+  display: none;
+}
+
+[data-split] .paper-lower, [data-pinned] .incision {
+  display: block;
+}
+
+.story[data-split] .paper-upper {
+  clip-path: polygon(0 0, 100% 0, 100% calc(50% - var(--rise) + 1px), 0 calc(50% + var(--rise) + 1px));
+}
+
+.story[data-split] .paper-lower {
+  clip-path: polygon(0 calc(50% + var(--rise)), 100% calc(50% - var(--rise)), 100% 100%, 0 100%);
+}
+
+.precision-word {
+  position: absolute;
+  width: calc(95.8% / 1.3);
+  left: calc(17.1% / 1.3);
+  height: 36%;
+  top: 32%;
+  fill: currentColor;
+  overflow: hidden;
+  font-family: var(--font-anton), sans-serif;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.craft-top, .craft-bottom {
+  position: absolute;
+  inset-inline: var(--gutter);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.craft-top {
+  top: 5%;
+}
+
+.craft-bottom {
+  bottom: 5%;
+}
+
+.craft-bottom p {
+  font: italic 400 clamp(30px, min(3.55vw, 5.4svh), 80px)/1 var(--font-instrument), serif;
+  letter-spacing: -.035em;
+}
+
+[data-pinned] .cut-cue {
+  display: flex;
+  align-items: center;
+  gap: .5em;
+}
+
+.strands {
+  color: #281910;
+  pointer-events: none;
+}
+
+.strand {
+  position: absolute;
+  opacity: .67;
+}
+
+.strand svg {
+  overflow: visible;
+}
+
+.scissors {
+  --opening: 10deg;
+  --shine: 145%;
+  --metal: url("/images/blade.png");
+  --pivot: 47.7% 50%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--tool-width);
+  margin-left: calc(var(--tool-width) * -.477);
+  margin-top: calc(var(--tool-width) / -6);
+  aspect-ratio: 3;
+  transform-origin: var(--pivot);
+  transform: rotate(var(--tool-angle));
+  pointer-events: none;
+  filter: drop-shadow(1px 6px 4px rgb(47 25 11 / .18));
+}
+
+.blade, .steel, .steel::after {
+  position: absolute;
+  inset: 0;
+  transform-origin: var(--pivot);
+}
+
+.blade-back {
+  transform: rotate(calc(-1 * var(--opening))) scaleY(-1);
+}
+
+.blade-front {
+  transform: rotate(var(--opening));
+}
+
+.steel {
+  background: var(--metal) center / 100% 100% no-repeat;
+}
+
+.steel::after {
+  content: "";
+  mask: var(--metal) center / 100% 100% no-repeat;
+  background: linear-gradient(112deg, transparent 41%, #fff2 46%, #fff9 50%, transparent 56%)
+    var(--shine) center / 210% 100% no-repeat;
+}
+
+/* Each rigid half has a fixed offset between shank and cutting edge so
+   the thumb rings just meet at full closure. One cap covers both joints. */
+.blade-edge {
+  clip-path: inset(0 0 0 46.9%);
+}
+
+.blade-ring {
+  clip-path: inset(0 51.4% 0 0);
+  transform: rotate(14deg);
+}
+
+.screw {
+  clip-path: circle(4.17% at var(--pivot));
+}
+
+.incision {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  height: 3px;
+  width: 100%;
+  margin-top: -1.5px;
+  background: var(--orange);
+  transform-origin: left center;
+}
+
+.transformation {
+  background: var(--orange);
+  color: var(--ivory);
+  display: grid;
+  place-items: center;
+}
+
+.transformation h2 {
+  overflow: clip;
+  padding: .1em .12em .22em;
+  font: italic 400 12.2vw/.99 var(--font-instrument), serif;
+  letter-spacing: -.05em;
+  word-spacing: .08em;
+  text-align: center;
+}
+
+.transformation em {
+  display: block;
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .story {
+    --tool-width: 96vw;
+    --tool-angle: -36deg;
+    --gutter: 5vw;
+  }
+
+  .precision-word {
+    height: 23%;
+    top: 38.5%;
+  }
+
+  .craft-top {
+    top: 5.5%;
+  }
+
+  .craft-bottom {
+    bottom: 6%;
+  }
+
+  .craft-bottom p {
+    font-size: clamp(25px, 6.6vw, 48px);
+  }
+
+  .craft-bottom .cut-cue {
+    font-size: clamp(11px, 2.8vw, 15px);
+    gap: .25em;
+  }
+
+  .strand:nth-child(n+8) {
+    display: none;
+  }
+
+  .strand {
+    scale: .72;
+  }
+
+  .transformation h2 {
+    font-size: 17.5vw;
+    max-width: 96vw;
+    line-height: .85;
+  }
+}
+
+@media (min-aspect-ratio: 18/10) {
+  .story { --tool-angle: -12deg; }
+  .scissors { --opening: 8deg; }
+}

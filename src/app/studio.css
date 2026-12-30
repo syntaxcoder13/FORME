@@ -1,0 +1,245 @@
+/* Studio is a sibling pin. The gallery remains in document flow without motion. */
+.studio-chapter { position: relative; z-index: 6; pointer-events: none; }
+.studio-chapter[data-walkthrough="overlap"] { margin-top: -100svh; }
+.studio-chapter[data-walkthrough="overlap"]::before {
+  content: "";
+  position: absolute;
+  inset: 100svh 0 0;
+  z-index: -1;
+  background-color: #dfe7d8;
+}
+.studio {
+  --inset: clamp(30px, 4.8vw, 108px);
+  --body: clamp(15px, min(1.35vw,2.2svh), 24px);
+  --small: clamp(12px, min(1.03vw,1.8svh), 20px);
+  --serif: var(--font-instrument), serif;
+  pointer-events: auto;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  color: var(--ink);
+  background: var(--ivory);
+  outline: none;
+  letter-spacing: -.025em;
+  font-size: var(--body);
+}
+.studio-intro header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(20px,4.5svh,58px) var(--inset);
+  font-size: var(--small);
+  letter-spacing: .045em;
+}
+.studio-line { overflow: clip; display: block; }
+.studio-line > * { display: block; }
+.studio-intro h2 {
+  font: 400 clamp(68px, 10vw, 220px)/.9 var(--serif);
+  letter-spacing: -.052em;
+  text-align: center;
+  margin-block: 4svh 8svh;
+}
+.studio-intro h2 .studio-line, .studio-finale h3 .studio-line {
+  padding: .09em .11em .14em .03em;
+  margin-block: -.09em -.14em;
+}
+.door-cue, .studio-progress { display: none; }
+.studio-frame { position: relative; overflow: clip; }
+.studio-camera { width: 100%; height: 100%; position: relative; }
+.studio-image { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--focus); }
+[data-room="entrance"] .studio-camera {
+  background: url("/images/studio/preview.webp") 50% 44% / cover;
+}
+.studio-image[data-unavailable] { visibility: hidden; }
+.studio-caption, .studio-finale {
+  padding: clamp(32px, 6svh, 90px) var(--inset) clamp(58px, 9svh, 132px);
+}
+.studio-number { font: 750 var(--small)/1.5 var(--font-manrope), sans-serif; letter-spacing: .08em; }
+.studio-caption h3 {
+  font: italic 400 clamp(50px, min(6.5vw, 10.5svh), 156px)/1 var(--serif);
+  letter-spacing: -.042em;
+  padding: .09em .14em .16em 0;
+  text-wrap: balance;
+}
+.studio-caption p, .studio-finale p { font-weight: 600; line-height: 1.48; }
+.studio-finale h3 {
+  font: 400 clamp(84px, min(10vw,17svh), 190px)/.82 var(--serif);
+  letter-spacing: -.058em;
+  margin-block: .17em .21em;
+}
+.studio-finale h3 em { padding-left: .09em; }
+.seat-kicker { display: flex; align-items: center; gap: 1.05em; }
+.seat-kicker i {
+  order: -1;
+  background: var(--orange);
+  width: clamp(32px, 3.4vw, 64px);
+  aspect-ratio: 1;
+  mask: url("/icons/star.svg") center / contain no-repeat;
+}
+.seat-mask { width: fit-content; margin: 2.4svh -12px -12px; padding: 12px; overflow: clip; }
+.seat-book {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--ivory);
+  background: var(--ink);
+  border-radius: 99px;
+  gap: .8em;
+  padding: .95em 1.45em;
+  min-height: 48px;
+  letter-spacing: -.025em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color .32s;
+}
+.seat-book svg { transition: transform .38s cubic-bezier(.22,1,.36,1); }
+.seat-book:hover { background-color: #2d1a0e; }
+.seat-book:hover svg { transform: translate(14%,-14%); }
+.seat-book:focus-visible { outline-color: var(--ink); outline-offset: 3px; }
+#studio-status { position: absolute; margin-top: 1em; font-size: max(13px,.84em); }
+[data-walkthrough] .studio { height: 100svh; }
+[data-walkthrough] .studio-intro {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+[data-walkthrough] .studio-intro h2 {
+  font-size: min(9.4vw, 17svh);
+  margin: 0;
+}
+[data-walkthrough] .studio-intro h2 .studio-line {
+  white-space: nowrap;
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  margin: 0;
+}
+[data-walkthrough] .studio-intro h2 .studio-line:first-child { right: 68.5%; }
+[data-walkthrough] .studio-intro h2 .studio-line:last-child { left: 68%; }
+[data-walkthrough] .door-cue {
+  position: absolute;
+  bottom: 6%;
+  left: 50%;
+  translate: -50% 0;
+  display: flex;
+  gap: .55em;
+  align-items: center;
+  font-size: var(--small);
+}
+[data-walkthrough] .studio-scene, [data-walkthrough] .studio-frame {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+}
+[data-walkthrough] .studio-scene { background: var(--ivory); }
+[data-walkthrough] .studio-camera { transform-origin: var(--focus); }
+[data-walkthrough] .studio-caption {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 14svh var(--inset) 7.8svh;
+  color: var(--ivory);
+  background: linear-gradient(0deg,rgba(22,11,3,.66),rgba(28,11,3,.36) 52%,transparent);
+  text-shadow: 0 1px 8px #15070064;
+}
+[data-walkthrough] .studio-caption h3 { max-width: 70vw; }
+[data-walkthrough] .studio-progress {
+  position: absolute;
+  z-index: 5;
+  bottom: 7.2svh;
+  right: var(--inset);
+  display: flex;
+  gap: 4px;
+}
+.studio-progress button {
+  width: clamp(44px,3.35vw,68px);
+  height: 44px;
+  cursor: pointer;
+  display: grid;
+  align-items: center;
+}
+.studio-progress button:focus-visible { outline-color: var(--ivory); }
+.studio-progress span { height: 2px; background: #fff6e963; }
+.studio-progress span::before {
+  content: "";
+  display: block;
+  height: 100%;
+  background: var(--ivory);
+  transform-origin: left;
+  transform: scaleX(var(--fill,0));
+}
+.studio-progress button:hover span { background: var(--ivory); }
+[data-walkthrough] .studio-finale {
+  position: absolute;
+  left: 7%;
+  top: 48%;
+  translate: 0 -50%;
+  padding: 0;
+  z-index: 4;
+}
+[data-walkthrough] .studio-finale[aria-hidden="true"] { visibility: hidden; }
+[data-walkthrough] .studio[data-no-chair] .studio-finale {
+  background: var(--ivory);
+  padding: 3svh 4vw 6svh;
+}
+@media (min-aspect-ratio: 16/9) {
+  /* Preserve the full height of the chair. Only the empty, sunlit wall
+     from the same photo continues into the extra space on the left. */
+  [data-walkthrough] [data-room="chair-closeup"] .studio-camera {
+    background: var(--ivory) var(--chair-wall, none) left center / cover;
+    transform-origin: 70% 55%;
+  }
+  [data-walkthrough] [data-room="chair-closeup"] .studio-image {
+    width: auto;
+    margin-left: auto;
+    mask-image: linear-gradient(to right, transparent, black 21%);
+  }
+}
+@media (min-aspect-ratio: 5/2) {
+  [data-walkthrough] [data-room="chair-closeup"] .studio-camera { background-image: none; }
+  [data-walkthrough] .studio-finale { left: 16%; }
+}
+@media (max-aspect-ratio: 3/2) {
+  [data-walkthrough] .studio-finale { left: 4.8%; }
+  .studio-finale h3 { font-size: min(10vw, 16svh); }
+}
+@media (orientation: portrait) {
+  .studio { --inset: 5.5vw; --body: clamp(14px, 3.8vw, 20px); }
+  .studio-intro header { padding-block: 3.6svh; }
+  [data-walkthrough] .studio-intro h2 {
+    position: absolute;
+    top: 11%;
+    width: 100%;
+    font-size: min(15.3vw, 9.7svh);
+    line-height: .89;
+  }
+  [data-walkthrough] .studio-intro h2 .studio-line {
+    position: static;
+    translate: none;
+    margin-block: -.09em -.14em;
+  }
+  [data-walkthrough] .studio-image { object-position: var(--mobile-focus); }
+  [data-walkthrough] .studio-camera { transform-origin: var(--mobile-focus); }
+  [data-walkthrough] [data-room="entrance"] .studio-camera { transform-origin: center; }
+  [data-walkthrough] .studio-caption {
+    padding: 16svh var(--inset) 11.25svh;
+    background: linear-gradient(0deg,rgba(20,8,2,.74),rgba(25,10,2,.38) 56%,transparent);
+  }
+  [data-walkthrough] .studio-caption h3 { font-size: clamp(48px, 12.2vw, 76px); max-width: none; }
+  [data-walkthrough] .studio-progress { right: var(--inset); left: var(--inset); bottom: 3.35svh; }
+  .studio-progress button { flex: 1; }
+  [data-walkthrough] .studio-finale { left: var(--inset); top: 74%; }
+  .studio-finale h3 { font-size: min(23.5vw, 11.8svh); }
+  .seat-kicker i { width: min(8vw, 3.9svh); }
+  .seat-mask { margin-top: 1.1svh; }
+  #studio-status { margin-top: .65em; }
+}
+@media (max-height: 560px) and (orientation: landscape) {
+  .studio { --body: 13px; }
+  .studio-finale h3 { font-size: 14svh; }
+  .seat-mask { margin-top: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .seat-book, .seat-book svg { transition: none; }
+  .seat-book:hover svg { transform: none; }
+}

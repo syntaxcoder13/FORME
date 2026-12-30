@@ -1,0 +1,451 @@
+/* Section 09 — The Grand Finale Footer */
+
+.ft-section {
+  --ft-orange: #ff490b;
+  --ft-cream: #fff6e9;
+  --ft-ink: #080706;
+  --ft-rule: rgb(255 246 233 / 28%);
+  --ft-edge: clamp(20px, 3vw, 48px);
+  position: relative;
+  z-index: 9;
+  background: transparent;
+  color: var(--ft-cream);
+  overflow-x: clip;
+  margin-top: clamp(-100px, -6svh, -48px);
+}
+
+.ft-section button:focus-visible,
+.ft-section a:focus-visible {
+  outline: 2px solid var(--ft-cream);
+  outline-offset: 4px;
+}
+
+.ft-curve-wrap {
+  position: relative;
+  width: 100%;
+  height: clamp(56px, 8vw, 118px);
+  overflow: hidden;
+  line-height: 0;
+  margin-bottom: -1px;
+  pointer-events: none;
+}
+
+.ft-curve {
+  width: 100%;
+  height: 100%;
+  display: block;
+  transform-origin: center bottom;
+}
+
+.ft-surface {
+  background: var(--ft-orange);
+  display: flex;
+  flex-direction: column;
+  padding-top: clamp(28px, 4.5svh, 58px);
+}
+
+/* Upper 3-column editorial layout */
+.ft-upper {
+  max-width: 1440px;
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: var(--ft-edge);
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr) minmax(0, 0.9fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: start;
+}
+
+.ft-col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ft-col-lead {
+  align-items: flex-start;
+  gap: clamp(16px, 2.2svh, 24px);
+}
+
+.ft-spark {
+  width: clamp(24px, 2.4vw, 36px);
+  aspect-ratio: 1;
+  background: var(--ft-cream);
+  mask: url("/icons/star.svg") center / contain no-repeat;
+}
+
+.ft-heading {
+  font: italic 400 clamp(50px, 6.2vw, 102px) / 0.92 var(--font-instrument), serif;
+  letter-spacing: -0.04em;
+  color: var(--ft-cream);
+}
+
+.ft-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+  padding: 0.88em 1.5em;
+  border-radius: 999px;
+  background: var(--ft-ink);
+  color: var(--ft-cream);
+  font-size: clamp(15px, 1.15vw, 18px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  min-height: 46px;
+  cursor: pointer;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ft-cta svg {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ft-cta:hover {
+  transform: translateY(-2px);
+}
+
+.ft-cta:hover svg {
+  transform: translate(14%, -14%);
+}
+
+.ft-col-label {
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: rgb(255 246 233 / 78%);
+}
+
+.ft-links,
+.ft-socials {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ft-link {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  font-size: clamp(15px, 1.15vw, 18px);
+  font-weight: 600;
+  color: var(--ft-cream);
+  letter-spacing: -0.015em;
+  min-height: 30px;
+}
+
+.ft-link span {
+  position: relative;
+}
+
+.ft-link span::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1.5px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ft-link:hover span::after,
+.ft-link:focus-visible span::after {
+  transform: scaleX(1);
+}
+
+.ft-find {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ft-find-block {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: clamp(15px, 1.12vw, 17px);
+  font-weight: 600;
+}
+
+.ft-find-key {
+  font-size: 12px;
+  font-weight: 700;
+  color: rgb(255 246 233 / 78%);
+}
+
+.ft-find-muted {
+  font-size: 13px;
+  color: rgb(255 246 233 / 82%);
+  font-weight: 540;
+}
+
+/* Grand Finale Artwork Stage */
+.ft-stage {
+  position: relative;
+  width: 100%;
+  margin-top: clamp(36px, 6svh, 80px);
+  min-height: clamp(310px, 43vw, 660px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+  padding-inline: 3vw;
+}
+
+/* Oversized FORME® wordmark behind the waving barber */
+.ft-wordmark-wrap {
+  position: absolute;
+  inset: auto 3vw clamp(12px, 3vw, 48px);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.ft-wordmark-parallax {
+  width: 100%;
+}
+
+.ft-wordmark-track {
+  display: flex;
+  align-items: flex-end;
+  width: 100%;
+  gap: 0.4vw;
+}
+
+.ft-letter-mask {
+  display: block;
+  overflow: hidden;
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.ft-letter-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  fill: var(--ft-cream);
+  font-family: var(--font-anton), sans-serif;
+  font-weight: 400;
+}
+
+.ft-reg-mask {
+  flex: 0 0 auto;
+  align-self: flex-start;
+  margin-left: 0.3vw;
+}
+
+.ft-reg {
+  display: block;
+  font: 400 clamp(22px, 5.2vw, 88px) / 1 var(--font-anton), sans-serif;
+  color: var(--ft-cream);
+}
+
+/* Character foreground anchored to bottom edge */
+.ft-char-rise {
+  position: relative;
+  z-index: 2;
+  width: min(41vw, 590px);
+  transform-origin: center bottom;
+}
+
+.ft-char-parallax {
+  position: relative;
+  width: 100%;
+}
+
+.ft-char-trigger {
+  display: block;
+  width: 100%;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ft-char-trigger:focus-visible {
+  outline: 2px solid var(--ft-cream);
+  outline-offset: 6px;
+  border-radius: 16px;
+}
+
+.ft-char-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  user-select: none;
+}
+
+/* Playful ivory speech bubble positioned cleanly to the upper right of his head */
+.ft-bubble {
+  position: absolute;
+  top: 7%;
+  right: -12%;
+  z-index: 3;
+  background: var(--ft-cream);
+  color: var(--ft-ink);
+  padding: 12px 18px;
+  border-radius: 999px;
+  font: 750 clamp(13px, 1.05vw, 16px) / 1.2 var(--font-manrope), sans-serif;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.85) rotate(-6deg);
+  transform-origin: left bottom;
+}
+
+.ft-bubble-tail {
+  position: absolute;
+  left: 16px;
+  bottom: -7px;
+  width: 14px;
+  height: 14px;
+  background: var(--ft-cream);
+  transform: rotate(45deg);
+  border-radius: 2px;
+}
+
+/* Bottom bar */
+.ft-bottom {
+  position: relative;
+  z-index: 3;
+  background: var(--ft-orange);
+  border-top: 1px solid var(--ft-rule);
+  padding: 18px var(--ft-edge) max(20px, env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.ft-copy {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ft-cream);
+}
+
+.ft-legal {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.ft-top-wrap {
+  display: inline-flex;
+}
+
+.ft-top-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--ft-cream);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  min-height: 44px;
+}
+
+.ft-top-circle {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--ft-cream);
+  color: var(--ft-ink);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ft-top-btn:hover .ft-top-circle {
+  transform: translateY(-2px);
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .ft-section {
+    margin-top: 0;
+  }
+
+  .ft-upper {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ft-col-lead {
+    grid-column: 1 / -1;
+  }
+
+  .ft-char-rise {
+    width: min(56vw, 490px);
+  }
+
+  .ft-bubble {
+    right: -4%;
+    top: 4%;
+  }
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+  .ft-section {
+    margin-top: 0;
+  }
+
+  .ft-upper {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .ft-stage {
+    min-height: 92vw;
+    margin-top: 42px;
+    padding-inline: 3vw;
+  }
+
+  .ft-wordmark-wrap {
+    inset: auto 3vw 20vw;
+  }
+
+  .ft-char-rise {
+    width: 78vw;
+    max-width: 340px;
+  }
+
+  .ft-bubble {
+    top: 2%;
+    right: 2%;
+    font-size: 12px;
+    padding: 9px 14px;
+    transform-origin: center bottom;
+  }
+
+  .ft-bubble-tail {
+    left: 22%;
+  }
+
+  .ft-bottom {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .ft-top-label {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ft-section *,
+  .ft-section *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .ft-curve {
+    transform: scaleY(0.14);
+  }
+}
