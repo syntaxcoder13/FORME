@@ -14,14 +14,12 @@
     "@fontsource-variable/manrope": "^5",
     "@fontsource/instrument-serif": "^5",
     "@gsap/react": "^2",
-    "@types/three": "^0.188.0",
     "gsap": "^3",
     "lenis": "^1",
     "lucide-react": "^1.96.0",
     "next": "16.5.3",
     "react": "^19",
-    "react-dom": "^19",
-    "three": "^0.188.0"
+    "react-dom": "^19"
   },
   "devDependencies": {
     "@playwright/test": "^1.51.1",
